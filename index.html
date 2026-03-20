@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un detalle para ti 💛</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #add8e6, #90ee90);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Corazones flotando en el fondo */
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 4s ease-out infinite;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+                transform: translateY(-100px) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1.5);
+            }
+        }
+
+        /* tarjeta */
+        .card {
+            width: 90%;
+            max-width: 350px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            padding: 25px;
+            position: relative;
+            transition: all 1s ease;
+            overflow: hidden;
+        }
+
+        /* modo expandido */
+        .card.expanded {
+            max-width: 700px;
+        }
+
+        /* contenido */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* layout expandido */
+        .card.expanded .content {
+            flex-direction: row;
+            gap: 25px;
+        }
+
+        /* título */
+        .title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        /* imagen */
+        .image-container {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card.expanded .image-container {
+            width: 50%;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* texto oculto */
+        .text {
+            display: none;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .card.expanded .text {
+            display: block;
+            width: 50%;
+        }
+
+        /* botón */
+        button {
+            margin-top: 18px;
+            background: #ffd84d;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+
+        .card.expanded button {
+            display: none;
+        }
+
+        /* corazones */
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            animation: floatUp 2s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-140px) scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        /* Ajuste para pantallas pequeñas */
+        @media (max-width: 600px) {
+            .title {
+                font-size: 1.1rem;
+                padding: 0 10px;
+            }
+
+            .text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Corazones flotantes en el fondo -->
+    <div class="floating-heart" style="left: 10%; animation-delay: 0s;">💛</div>
+    <div class="floating-heart" style="left: 30%; animation-delay: 2s;">💛</div>
+    <div class="floating-heart" style="left: 50%; animation-delay: 1.5s;">💛</div>
+    <div class="floating-heart" style="left: 70%; animation-delay: 1s;">💛</div>
+    <div class="floating-heart" style="left: 90%; animation-delay: 3s;">💛</div>
+
+    <div class="card" id="card">
+        <div class="title">Para mi chikitina bella 💛</div>
+
+        <div class="content">
+            <div class="image-container">
+                <img src="2126mm.jpg" alt="Conejo con flores">
+            </div>
+
+            <div class="text">
+                Me contaste lo mucho que querias que te diera unas flores amarillas.  
+                Pude ver que para ti era algo muy bonito y te hacia muy feliz.
+
+                Entonces con mucho esfuerzo hice esta pagina para ti,  
+                una pagina de flores amarillas para la protagonista de mis primaveras🌻.
+            </div>
+        </div>
+
+        <button onclick="expandCard()">Toca aquí</button>
+    </div>
+
+    <script>
+        const card = document.getElementById("card");
+
+        function expandCard() {
+            card.classList.add("expanded");
+        }
+
+        card.addEventListener("pointerdown", (e) => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💛";
+
+            const rect = card.getBoundingClientRect();
+            heart.style.left = (e.clientX - rect.left) + "px";
+            heart.style.top = (e.clientY - rect.top) + "px";
+
+            card.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 2000);
+        });
+    </script>
+
+</body>
+</html>
